@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gm, i'm Tyr, the story so far</title>
+<meta name="claude:search" content="A scrolling, story-style CV website for Tyr, a Web3 marketer and community builder in Saigon. It opens with an animated robot mascot waving from a retro TV, then tells the career in chapters by year, from university and agency work to crypto media, events and the Sui ecosystem. Also known as a personal portfolio, online resume or scrollytelling page.">
+<meta name="description" content="Tyr (Thịnh Lê). University and ecosystem partnerships, student programmes and digital asset education in Vietnam. Marketing & BD Lead at CommandOSS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#1f8fa3;--orange:#f08a24;--ink:light-dark(#13232b,#e8f1f3);--bg:light-dark(#ffffff,#0c171c);--mute:light-dark(#4c5f68,#a6bbc2);--soft:light-dark(#eef6f7,#13232b);--line:light-dark(#d5e5e8,#22363f);--deep:#10262e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0;font-weight:700}
+a{color:inherit}html{scroll-behavior:smooth;scroll-padding-top:20px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:6;display:none;flex-direction:column;gap:6px}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute);padding:4px 0;min-height:28px}
+.rail a::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;transition:all .3s}
+.rail a span{opacity:0;transition:opacity .3s}
+.rail:hover a span,.rail a.on span{opacity:1}
+.rail a.on{color:var(--orange)}.rail a.on::before{background:var(--orange);transform:scale(1.25)}
+.rail.dark a:not(.on){color:#9fc2c9}
+@media(min-width:1380px){.rail{display:flex}}
+</style>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<style>
+.cover{min-height:100svh;display:grid;align-items:center;background:var(--soft);position:relative;overflow:hidden}
+.cover .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:56px}
+.cover h1{font-size:clamp(48px,8vw,104px);font-weight:800;letter-spacing:-.03em}
+.cover h1 em{font-style:normal;color:var(--teal)}
+.cover p{font-size:clamp(18px,2vw,21px);max-width:44ch;color:var(--mute);margin:24px 0}
+.open{display:inline-flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.open i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px #4ade8040}
+.tv{width:100%;max-width:540px;justify-self:center;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px #10262e66}
+.tv video{width:100%;height:100%;object-fit:cover;display:block}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;color:var(--mute);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cue b{display:block;width:2px;height:34px;background:linear-gradient(var(--teal),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+@media(max-width:820px){.cue{display:none}.cover .w{grid-template-columns:1fr}.tv{max-width:340px;order:-1}}
+</style>
+<header class="cover" id="top" data-ch="gm">
+  <div class="w">
+    <div>
+      <span class="open"><i></i>Open to new opportunities</span>
+      <h1>gm, i'm <em>Tyr.</em></h1>
+      <p>Operations, partnerships, community and digital asset education across Vietnam’s campuses and Web3 scene. From retail investor to crypto media, hacker houses and university stages, told in chapters.</p>
+      <div class="tags"><span>University partnerships</span><span>Student programmes &amp; hackathons</span><span>Partnerships &amp; BD</span><span>Community building</span><span>Public speaking</span><span>Web3 / digital assets</span></div>
+    </div>
+    <div class="tv"><video autoplay loop muted playsinline poster="media/avatar-poster.jpg" aria-label="Animated mascot: a robot in a cowboy hat waving from a retro TV, saying GM I'm Tyr"><source src="media/avatar.mp4" type="video/mp4"></video></div>
+  </div>
+  <a class="cue" href="#ch-2021">Start the story<b></b></a>
+</header>
+
+<style>
+.city{position:relative;min-height:62vh;display:grid;align-items:end;background:#0a1620 url('images/saigon-skyline.jpg') center/cover no-repeat;color:#fff}
+.city::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a162033 0%,#0a1620cc 75%)}
+.city .w{position:relative;padding-block:56px;width:100%}
+.city p{font-family:Syne,Inter,sans-serif;font-weight:700;font-size:clamp(30px,5vw,60px);line-height:1.05;max-width:16ch;margin:0}
+.city span{display:block;margin-top:14px;font-size:17px;color:#cfe3e8;max-width:48ch}
+</style>
+<section class="city" aria-label="Saigon skyline at night with the Sui logo">
+  <div class="w rv"><p>Based in Saigon. Deep in Web3 across Vietnam.</p><span>From someone looking in, to someone building it from inside.</span></div>
+</section>
+
+<style>
+.ch{padding:clamp(72px,11vw,140px) 0;position:relative}
+.ch .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,90px)}
+.yr{font-family:Syne,Inter,sans-serif;font-weight:800;font-size:clamp(56px,10vw,132px);line-height:.9;letter-spacing:-.04em;color:var(--teal)}
+.yr.long{font-size:clamp(48px,7vw,92px)}
+.yr small{display:block;font-size:clamp(15px,1.4vw,17px);letter-spacing:0;font-family:Inter;font-weight:600;color:var(--mute);margin-top:14px}
+.ch h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:20px}
+.ch .story>p{font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:0 0 18px}
+.ch .side{position:sticky;top:60px;align-self:start}
+.roles{display:grid;gap:12px;margin-top:30px}
+.role{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1.5px solid var(--line)}
+.role time{font-size:14px;font-weight:600;color:var(--mute);padding-top:3px}
+.role b{display:block;font-size:17px}
+.role span{color:var(--mute);font-size:15px}
+.ch.band{background:var(--teal);color:#fff}
+.ch.band .yr,.ch.band .yr small{color:#fff}
+.ch.band .role{border-color:#ffffff40}.ch.band .role time,.ch.band .role span{color:#d9f1f5}
+.ch.night{background:var(--deep);color:#e8f1f3}
+.ch.night .yr{color:var(--orange)}.ch.night .yr small,.ch.night .role time,.ch.night .role span{color:#a6c2c9}.ch.night .role{border-color:#ffffff22}
+.quote{font-family:Syne,Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.25;border-left:4px solid var(--orange);padding-left:20px;margin:30px 0 0;max-width:30ch}
+@media(max-width:820px){.ch .w{grid-template-columns:1fr}.ch .side{position:static}.role{grid-template-columns:1fr}}
+</style>
+<main id="chapters"></main>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.evc{background:#ffffff10;border:1.5px solid #ffffff22;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+a.evc:hover{border-color:var(--orange)}
+.evc i{font-style:normal;font-size:13px;font-weight:700;color:var(--orange)}
+.evc h3{font-size:21px}
+.evc p{margin:0;font-size:15px;color:#c3d8dd}
+.evc .r{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:#fff}
+.ch:not(.band):not(.night) .evc{background:var(--soft);border-color:var(--line)}.ch:not(.band):not(.night) .evc p{color:var(--mute)}.ch:not(.band):not(.night) .evc .r{color:var(--ink)}
+.ch.band .evc{background:#ffffff1a;border-color:#ffffff40}.ch.band .evc p{color:#e6f6f9}.ch.band .evc i{color:#fff3c4}
+.sideimg{display:block;width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-top:30px;box-shadow:0 24px 48px -28px #10262e88}
+.sideimg.wide{aspect-ratio:3/2}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.ch.night .cap{color:#a6c2c9}.ch.band .cap{color:#e3f5f8}
+.ch h2{text-wrap:balance}
+.evc{overflow:hidden}
+.evc img{display:block;width:calc(100% + 44px);max-width:none;margin:-20px -22px 10px;aspect-ratio:16/10;object-fit:cover}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:10px}
+.gal figure{flex:0 0 min(82%,400px);scroll-snap-align:start;margin:0}
+.gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.gal figcaption{font-size:14px;margin-top:8px;color:var(--mute)}
+.ch.night .gal figcaption{color:#a6c2c9}
+.galnav{display:flex;gap:8px;margin-top:6px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer}
+@media(max-width:820px){.sideimg{max-width:100%;aspect-ratio:3/2}}
+.prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.prod a{display:block;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none}
+.prod a:hover{border-color:var(--teal)}
+.prod b{display:block;font-family:Syne,Inter,sans-serif;font-size:18px}.prod span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.ev,.prod{grid-template-columns:1fr}}
+</style>
+
+<style>
+.how{background:var(--soft);padding:clamp(72px,10vw,120px) 0}
+.how h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch;margin-bottom:36px}
+.hw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hw div{background:var(--bg);border-radius:18px;padding:24px;border:1.5px solid var(--line)}
+.hw b{font-family:Syne,Inter,sans-serif;font-size:22px;display:block;margin-bottom:8px;color:var(--teal)}
+.hw p{margin:0;font-size:15.5px;color:var(--mute)}
+@media(max-width:960px){.hw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hw{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how" data-ch="Me">
+  <div class="w">
+    <h2 class="rv">Between the chapters: how I work.</h2>
+    <div class="hw">
+      <div class="rv"><b>Shipper</b><p>I do my best work in uncertainty. When I hit a wall I grab a coffee or a beer with friends, break the problem down, and ship anyway.</p></div>
+      <div class="rv"><b>Crypto nomad</b><p>Living onchain and on the road across Vietnam’s Web3 scene. I’d rather DCA into Bitcoin than buy things with unlimited supply.</p></div>
+      <div class="rv"><b>GTM strategist</b><p>From narrative to launch day, I help Web3 projects reach the right audience at the right time.</p></div>
+      <div class="rv"><b>Event organiser</b><p>I design events by thinking like the sponsor, the attendee and the organiser at once, so everyone leaves with a win.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--deep);color:#e8f1f3;padding:clamp(80px,11vw,140px) 0 40px}
+.end .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,80px);align-items:center}
+.end h2{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.02em}
+.end h2 em{font-style:normal;color:var(--orange)}
+.end p{font-size:19px;color:#b9d0d6;max-width:46ch}
+.cl{display:grid;gap:10px}
+.cl a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;min-height:56px;padding:14px 20px;border-radius:14px;background:#ffffff0d;border:1.5px solid #ffffff26;text-decoration:none;font-weight:600}
+.cl a:hover{border-color:var(--orange)}
+.cl a span{font-weight:400;color:#a6c2c9;overflow-wrap:anywhere}
+.cl{background:#ffffff08;border:1.5px solid #ffffff1f;border-radius:22px;padding:22px}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.robot{width:76px;height:76px;border-radius:18px;flex:none;display:block}
+.me b{display:block;font-family:Syne,Inter,sans-serif;font-size:26px;line-height:1.1;color:#fff}
+.me span{display:block;font-size:15px;color:#a6c2c9;margin-top:4px}
+.edu{margin-top:28px;font-size:15px;color:#a6c2c9}
+footer{grid-column:1/-1;margin-top:70px;padding-top:22px;border-top:1px solid #ffffff1f;font-size:14px;color:#86a5ad}
+@media(max-width:820px){.end .w{grid-template-columns:1fr}}
+</style>
+<section class="end" id="next" data-ch="Next">
+  <div class="w">
+    <div class="rv">
+      <h2>The next chapter is <em>being written.</em></h2>
+      <p>Vietnam’s digital asset market is finally taking shape. A five year pilot set the first legal framework in 2025, the Digital Technology Industry Law recognised digital assets from 2026, and the first licensed exchanges are getting ready to open their doors. After years in a grey area, millions of people are about to meet digital assets the regulated way, many of them for the first time.</p>
+      <p>I’ve been lucky to see this world from a few sides: as a retail investor, in crypto media, at community hubs and in lecture halls. I’d like to keep doing my part, alongside many others, so that people’s first meeting with digital assets is honest, educational and built to last.</p>
+      <p>If you’re building this future too, I’d love to hear about it. Let’s talk and go onchain.</p>
+    </div>
+    <div class="cl rv">
+      <div class="me"><img class="robot" src="images/avatar-robot.jpg" alt="Tyr's robot avatar in a cowboy hat"><div><b>Tyr</b><span>Say gm on X or Telegram.</span></div></div>
+      <a href="https://x.com/tyrsui">X <span>@tyrsui</span></a>
+      <a href="https://t.me/tyrkkk">Telegram <span>@tyrkkk</span></a>
+    </div>
+  </div>
+  <div class="w"><footer>© 2026 Tyr · Thịnh Lê</footer></div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CH=[
+ {id:'2021',y:'2021',r:'2021 to 2025 · Crypto media & ventures',t:'Skin in the game',cls:'',img:['images/kyros-coin68.jpg','Kyros Ventures team trip','wide'],
+  p:['I didn’t arrive in crypto as a marketer. I arrived as one of the crowd: a small retail investor in Vietnam, refreshing charts at night, reading every thread, learning the hard way what hype costs and what conviction is worth.',
+     'At some point watching wasn’t enough. If I believed in this industry, I had to put real skin in the game. Not just my savings, but my career. So in 2021 I went all in and started working inside it.',
+     'Kyros Ventures came first: an early stage crypto VC and the gateway for projects entering Vietnam. Then Coin68, one of Vietnam’s leading crypto media platforms, where I became Marketing Lead. Along the way I worked with Ancient8 on Web3 gaming, and spent three seasons as a core contributor to GM Vietnam, one of the country’s largest Web3 events.',
+     'Being a retail investor first is still my edge. I know who is on the other side of every announcement, because I used to be that person. So I build for them honestly.'],
+  quote:'I stopped watching from the sidelines and stepped onto the field.',
+  roles:[['2021 to 2025','Kyros Ventures','Senior Account Executive · campaigns, community ops, partner comms'],['2022 to 2023','Ancient8','Senior Account Executive'],['2022 to 2025','Coin68','Marketing Lead · content, brand partnerships, community']],
+  ev:[{y:'2023 to 2025',n:'GM Vietnam',d:'Core contributor three seasons in a row: compliance, sponsor support and end to end logistics.',r:'Core contributor',u:'https://gmvietnam.io'}],
+  gal:[['images/gm-vietnam-2023.jpg','GM Vietnam 2023 · Vietnam Blockchain Week'],['images/gm-vietnam-2024.jpg','GM Vietnam 2024 · hosted by Kyros Ventures'],['images/gm-vietnam-2025.jpg','GM Vietnam 2025']]},
+ {id:'2025',y:'2025',r:'2025 to 2026 · All in on Sui',t:'From telling stories to building builders',cls:'night',img:['images/sui-basecamp-dubai-2025.jpg','Sui Basecamp Dubai 2025, with the Vietnam community and Kostas Chalkias, cofounder of Mysten Labs and Sui'],
+  p:['In 2025 I moved from writing about builders to working beside them.',
+     'I became the first SuiHub Ambassador in Vietnam and helped lay the foundation for SuiHub here: the local home where students, developers and founders come to learn Sui, meet each other and start building. Being first meant there was no playbook, so I wrote one.',
+     'At First Movers Vietnam I kept growing that community, working with builders across the Sui ecosystem to bring more developers into it.',
+     'That meant events built for builders: a flagship Sui gathering in Hanoi, CommandOSS’s first hacker house in Vietnam, and a sprint that put developers and non developers in the same room.'],
+  roles:[['2025','SuiHub Vietnam','First SuiHub Ambassador in Vietnam · laid the foundation for SuiHub'],['2025 to 2026','First Movers Vietnam','Growth Marketing Manager']],
+  ev:[{im:'images/sui-connect-hanoi-2025.jpg',y:'2025',n:'Sui Connect Hanoi',d:'Flagship Sui ecosystem event bringing builders, investors and community together in Hanoi.',r:'Event organiser'},
+      {im:'images/commandoss-hackerhouse-2025.jpg',y:'2025',n:'CommandOSS Hacker House',d:'Ran operations and community for the first hacker house built for builders in Vietnam, onboarding a strong new developer cohort into Sui.',r:'Lead organiser',u:'https://lu.ma/commandoss-hh-hcmc'},
+      {im:'images/first-movers-sprint-2026.jpg',y:'2026',n:'First Movers Sprint 2026',d:'A fast hacker house with developer and non developer tracks, walking participants through the full Web3 product lifecycle.',r:'Lead organiser'}],
+  gal:[['images/suifest-singapore-2025.jpg','SuiFest Singapore 2025'],['images/suihub-hcm-2025.jpg','SuiHub HCMC 2025 · a Sui Gaming session at the hub']]},
+ {id:'campus',y:'2026',r:'Campus · Universities across Vietnam',t:'From hype to the lecture hall',cls:'band',img:['images/university-talk-van-lang.jpg','On stage representing CommandOSS at Van Lang University','wide'],
+  img2:['images/speaking-commandoss.jpg','Speaking on behalf of CommandOSS','wide'],
+  p:['The next generation of users and builders is still in lecture halls, and most students meet crypto through hype before they meet it through education. In 2026 I set out to change that order.',
+     'I supported Corelia Academy in running UniHackfest 2026, a student hackathon and education programme on Web3, AI and digital assets. It was co-organised with the University of Economics and Finance (UEF) and ran across a network of 15 universities in Ho Chi Minh City, including Ho Chi Minh City University of Technology (HCMUT), University of Economics Ho Chi Minh City (UEH), HUTECH, Van Lang, Van Hien, Gia Dinh and HUFLIT. Alongside it I represented CommandOSS as a speaker at many universities, explaining blockchain, Web3 careers and how to take an idea all the way to a shipped product.',
+     'Each campus stop is the top of a funnel: a talk becomes a workshop, a workshop becomes a hackathon team, and the best teams find their way into hacker houses and the builder community.'],
+  quote:'Education first, then products. Students who understand the technology become users and builders who stay.',
+  ev:[{y:'2026',n:'UniHackfest 2026',d:'Supported Corelia Academy on a student hackathon and digital asset education programme co-organised with UEF, reaching a 15 university network across HCMC including HCMUT, UEH, HUTECH, Van Lang and Van Hien.',r:'Programme support',u:'https://unihackfest.vn/'},
+      {y:'2026',n:'CommandOSS university talks',d:'Spoke on behalf of CommandOSS at universities including Van Lang University: Sui, Web3 careers and building real products as a student.',r:'Speaker'}]},
+ {id:'now',y:'Now',r:'2026 to today · CommandOSS',t:'Taking Sui products to market',cls:'',img:['images/commandoss-hackerhouse-2026.jpg','CommandOSS Hacker House 2026','wide'],
+  p:['Today I’m Product Marketing Manager and Marketing & BD Lead at CommandOSS, a builder army in the Sui ecosystem working alongside Mysten Labs.',
+     'I own the product narrative, positioning and go to market: launches across teams with product, engineering and partners, consistent messaging across channels, and tracking adoption after launch day.'],
+  quote:'Same job as always: find the people a product is for, and get it to them.',
+  roles:[['2026 to now','CommandOSS','Product Marketing Manager · Marketing & BD Lead']],
+  prod:[['AI DevKit','Agent skills for coding agents','https://skills.commandoss.com/'],['Sui CLI Web','The Sui CLI in a browser','https://sui-cli.dev/'],['MemWal','Agent memory on Walrus','https://memory.walrus.xyz/'],['WalForm','Encrypted forms on Walrus','https://walform.wal.app/'],['Wal-0','Walrus Sites with AI','https://wal-0.commandoss.com/'],['ReMeme','Memes as NFTs on Sui','https://rememe.wal.app/']]}
+];
+const evHtml=e=>{const tag=e.u?'a':'div';return `<${tag} class="evc rv"${e.u?` href="${esc(e.u)}"`:''}>${e.im?`<img src="${e.im}" alt="${esc(e.n)}">`:''}<i>${esc(e.y)}</i><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p><div class="r">${esc(e.r)}</div></${tag}>`};
+document.getElementById('chapters').innerHTML=CH.map(c=>`<section class="ch ${c.cls}" id="ch-${c.id}" data-ch="${esc(c.y)}"><div class="w">
+<div class="side rv"><div class="yr${c.y.length>4?' long':''}">${esc(c.y)}<small>${esc(c.r)}</small></div>${c.img?`<img class="sideimg ${c.img[2]||''}" src="${c.img[0]}" alt="${esc(c.img[1])}"><div class="cap">${esc(c.img[1])}</div>`:''}${c.img2?`<img class="sideimg ${c.img2[2]||''}" src="${c.img2[0]}" alt="${esc(c.img2[1])}"><div class="cap">${esc(c.img2[1])}</div>`:''}</div>
+<div class="story"><h2 class="rv">${esc(c.t)}</h2>${c.p.map(x=>`<p class="rv">${esc(x)}</p>`).join('')}
+${c.quote?`<p class="quote rv">${esc(c.quote)}</p>`:''}
+${c.roles?`<div class="roles">${c.roles.map(r=>`<div class="role rv"><time>${esc(r[0])}</time><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join('')}</div>`:''}
+${c.gal?`<div class="gal" tabindex="0">${c.gal.map(g=>`<figure><img src="${g[0]}" alt="${esc(g[1])}"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${c.gal.length>1?`<div class="galnav"><button type="button" data-d="-1" aria-label="Previous photo">‹</button><button type="button" data-d="1" aria-label="Next photo">›</button></div>`:''}`:''}
+${c.ev?`<div class="ev">${c.ev.map(evHtml).join('')}</div>`:''}
+${c.prod?`<div class="prod">${c.prod.map(p=>`<a class="rv" href="${esc(p[2])}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></a>`).join('')}</div>`:''}
+</div></div></section>`).join('');
+document.querySelectorAll('.galnav').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=n.previousElementSibling;g.scrollBy({left:(+b.dataset.d)*g.clientWidth*.8,behavior:'smooth'})}));
+document.querySelectorAll('.gal').forEach(g=>g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*g.clientWidth*.8,behavior:'smooth'})}}));
+const secs=[...document.querySelectorAll('[data-ch]')];
+const rail=document.getElementById('rail');
+rail.innerHTML=secs.map(s=>`<a href="#${s.id}"><span>${esc(s.dataset.ch)}</span></a>`).join('');
+const links=[...rail.children];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j));rail.classList.toggle('dark',/band|night|end/.test(e.target.className))}},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
